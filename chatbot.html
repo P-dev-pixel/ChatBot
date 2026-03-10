@@ -86,7 +86,8 @@
       function ChatInput({ setMessages }) {
         const [input, setInput] = useState("");
         const handleSubmit = () => {
-          setMessages((prev) => [...prev, { meassage: input, icon: "user" }]);
+          if (input)
+            setMessages((prev) => [...prev, { meassage: input, icon: "user" }]);
 
           async function submit(input) {
             const response = await Chatbot.getResponse(input);
@@ -98,7 +99,7 @@
               1000,
             );
           }
-          submit(input);
+          if (input) submit(input);
           // console.log(input);
 
           setInput("");
@@ -162,13 +163,8 @@
         );
       }
       function App() {
-        const [chatMessage, setChatMessage] = React.useState([
-          { meassage: "Hello Chatbot", icon: "user" },
-          { meassage: "Hello How can i help you", icon: "bot" },
-          { meassage: "Can u get me today date", icon: "user" },
-          { meassage: "Today March 10", icon: "bot" },
-        ]);
-        // console.log(chatMessage); t 
+        const [chatMessage, setChatMessage] = React.useState([]);
+        // console.log(chatMessage); t
 
         return (
           <div className="app-container">
